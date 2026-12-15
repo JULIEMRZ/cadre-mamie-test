@@ -54,11 +54,12 @@
  #stage #badge{width:100%}
 }
 @media screen and (max-width:699px){#todayWidget{top:9px;right:8px;width:165px;padding:9px 7px}#todayTime{font-size:29px}#todayDate,#todayCity{font-size:14px;margin:5px}#todayWeather{font-size:15px}}
+#galleryControls{text-align:left;margin:12px 0 20px}#sortButtons{font-size:0}#sortButtons button{width:48%;margin:1%;min-height:62px;font-size:26px;font-weight:bold;padding:12px 6px;vertical-align:top}#galleryControls #favoriteFilter{display:block;width:98%;margin:8px 1%;min-height:60px;font-size:26px;font-weight:bold}#gallery .back{font-size:26px;min-height:56px}#gallery .senderFolderButton{font-size:30px;min-height:72px}#gallery .folderCount{font-size:22px}#gallery .tile .label{font-size:19px}#moreGallery{font-size:26px;min-height:60px}@media(max-width:650px){#sortButtons button,#galleryControls #favoriteFilter{font-size:20px}#gallery .senderFolderBody .tile{width:48%}}
 </style></head><body>
 <div id="login"><h1>Les souvenirs de Mamie ❤️</h1><p>Première connexion au cadre</p><input id="email" type="email" placeholder="Adresse e-mail"><input id="password" type="password" placeholder="Mot de passe"><button id="connect">Afficher les souvenirs</button><p id="error"></p><p>La connexion sera conservée sur cet iPad.</p></div>
 <div id="stage" class="navHidden"><img id="photo" alt="Souvenir familial"><div id="todayWidget"><div id="todayTime">--:--</div><div id="todayDate"></div><div id="todayCity">Nice</div><div id="todayWeather">Chargement de la météo…</div></div><div id="empty">Chargement des souvenirs…</div><div id="info"></div><div id="reactHint">Touchez la photo pour réagir ❤️</div><div id="reactPanel"></div><div id="badge" role="dialog" aria-label="Nouveau souvenir"><div id="noticeCard"><div class="heart">❤️</div><div id="noticeText">Vous avez reçu une nouvelle photo !</div><button type="button" id="noticeSee">Voir</button><button type="button" id="noticeLater">Plus tard</button></div></div><button id="previous" type="button" aria-label="Photo précédente">‹</button><button id="next" type="button" aria-label="Photo suivante">›</button><div id="tools"><button id="openHome" type="button">⌂ Accueil</button><button id="openGallery">☷ Galerie</button><button id="sleep" type="button" aria-label="Mettre en veille" title="Mettre en veille">☾</button></div><div id="status"></div></div>
 <div id="home"><div id="homeContent"><h1>Les souvenirs de Mamie ❤️</h1><div id="homeButtons"><button type="button" id="homeGallery">🖼 Galerie</button><button type="button" id="homeSlideshow">▶ Diaporama</button></div><p>Le diaporama démarre automatiquement après 3 minutes.</p><button type="button" id="testChime" style="margin-top:14px;border:0;border-radius:12px;padding:12px 18px;background:#e8d8ce;color:#5b4038;font-size:18px">🔔 Activer et tester le carillon</button><p id="chimeHint" style="font-size:14px;margin-top:10px">À activer une fois après avoir ouvert le cadre.</p></div></div>
-<div id="gallery"><button class="back" id="closeGallery">← Accueil</button><h1>Nos souvenirs ❤️</h1><div id="galleryControls"><label for="gallerySort">Trier par :</label><select id="gallerySort"><option value="newest">Date · plus récentes</option><option value="oldest">Date · plus anciennes</option><option value="sender">Expéditeur · A à Z</option><option value="folders">📁 Dossiers par expéditeur</option></select><button type="button" id="favoriteFilter">☆ Mes favoris</button></div><div id="grid"></div><button type="button" id="moreGallery">Voir plus de souvenirs</button></div>
+<div id="gallery"><button class="back" id="closeGallery">← Accueil</button><h1>Nos souvenirs ❤️</h1><div id="galleryControls"><input type="hidden" id="gallerySort" value="newest"><div id="sortButtons" role="group" aria-label="Trier les souvenirs"><button type="button" data-sort="newest">Plus récentes</button><button type="button" data-sort="oldest">Plus anciennes</button><button type="button" data-sort="sender">Prénom A–Z</button><button type="button" data-sort="folders">Par personne</button></div><button type="button" id="favoriteFilter">☆ Mes favoris</button></div><div id="grid"></div><button type="button" id="moreGallery">Voir plus de souvenirs</button></div>
 <div id="viewer"><button class="back" id="closeViewer">← Galerie</button><button type="button" id="viewerFavorite">☆ Favori</button><div id="viewerContent"></div><div id="viewerReactions"></div><div id="viewerCaption" class="caption"></div></div>
 <div id="dark"><span>Toucher pour rallumer</span></div>
 <script>
@@ -271,7 +272,7 @@ function updateViewerFavorite(){var b=el("viewerFavorite");if(!viewerItem)return
 function renderGallery(){
  galleryDirty=false;lastGalleryRender=new Date().getTime();
  var grid=el("grid");while(grid.firstChild)grid.removeChild(grid.firstChild);
- var sort=el("gallerySort").value,filtered=[];
+ var sort=el("gallerySort").value,filtered=[];var buttons=el("sortButtons").getElementsByTagName("button");for(var b=0;b<buttons.length;b++){var selected=buttons[b].getAttribute("data-sort")===sort;buttons[b].className=selected?"active":"";buttons[b].setAttribute("aria-pressed",selected?"true":"false")}
  for(var i=0;i<items.length;i++)if(!galleryFavoritesOnly||favoriteMap[items[i].id])filtered.push(items[i]);
  filtered.sort(function(a,b){
  if(sort==="sender"||sort==="folders"){var aa=(a.prenom||"").toLowerCase(),bb=(b.prenom||"").toLowerCase();if(aa<bb)return -1;if(aa>bb)return 1}
@@ -380,7 +381,7 @@ el("testChime").onclick=function(){touch();testChime()};
 el("homeGallery").onclick=showGallery;
 el("homeSlideshow").onclick=showSlideshow;
 el("openHome").onclick=showHome;
-el("gallerySort").onchange=function(){galleryShown=36;renderGallery()};
+el("sortButtons").onclick=function(event){var target=event.target;var sort=target.getAttribute("data-sort");if(!sort)return;touch();el("gallerySort").value=sort;galleryShown=36;senderFolderOpen="";renderGallery()};
 el("favoriteFilter").onclick=function(){galleryFavoritesOnly=!galleryFavoritesOnly;galleryShown=36;renderGallery()};
 el("moreGallery").onclick=function(){galleryShown+=36;renderGallery()};
 el("viewerFavorite").onclick=function(){if(viewerItem)toggleFavorite(viewerItem)};
