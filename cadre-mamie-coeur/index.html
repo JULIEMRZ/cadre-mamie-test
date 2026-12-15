@@ -39,25 +39,26 @@
 
 @media screen and (orientation:landscape) and (min-width:700px){
  #stage{background:#181717}
- #stage #photo{width:50%;left:0;top:0;height:100%;object-fit:contain}
- #stage #photo.fallback{left:25%;max-width:50%;width:auto;height:auto}
- #todayWidget{top:0;right:0;width:50%;max-width:none;height:100%;border-radius:0;padding:17% 4% 3%;background:#ede3dd;color:#4d3c36;text-shadow:none}
- #todayTime{font-size:69px}
- #todayDate{font-size:28px;margin:16px 0 32px}
- #todayCity{font-size:25px;margin-bottom:18px}
- #todayWeather{font-size:27px}
+ #stage #photo{width:66.6667%;left:0;top:0;height:100%;object-fit:contain}
+ #stage #photo.fallback{left:33.3333%;max-width:66.6667%;width:auto;height:auto}
+ #todayWidget{top:0;right:0;width:33.3333%;max-width:none;height:100%;border-radius:0;padding:0 2%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;background:#ede3dd;color:#4d3c36;text-shadow:none}
+ #todayTime{font-size:78px;line-height:1.05}
+ #todayDate{font-size:35px;margin:8px 0 18px}
+ #todayCity{font-size:32px;margin:18px 0 5px}
+ #todayWeather{font-size:34px;line-height:1.2}
  
- #stage #info{right:auto;width:50%}
- #stage #reactPanel{left:1%;width:48%;bottom:78px}
- #stage #reactHint{right:52%;bottom:70px}
- #stage #next{right:50%;margin-right:12px}
+ #stage #info{right:auto;width:66.6667%}
+ #stage #reactPanel{left:1%;width:64.6667%;bottom:78px}
+ #stage #reactHint{right:35%;bottom:70px}
+ #stage #next{right:33.3333%;margin-right:12px}
  #stage #badge{width:100%}
 }
 @media screen and (max-width:699px){#todayWidget{top:9px;right:8px;width:165px;padding:9px 7px}#todayTime{font-size:29px}#todayDate,#todayCity{font-size:14px;margin:5px}#todayWeather{font-size:15px}}
+#guyaneTime{font-size:36px;font-weight:bold;line-height:1.1}#guyaneLabel{font-size:20px;margin-top:8px}@media screen and (orientation:landscape) and (min-width:700px){#guyaneTime{font-size:57px}#guyaneLabel{font-size:27px;margin-top:12px}#todayWidget{overflow:auto}#stage #empty{width:56%;left:5%}}@media screen and (max-width:699px){#guyaneTime{font-size:25px}#guyaneLabel{font-size:14px}}
 #galleryControls{text-align:left;margin:12px 0 20px}#sortButtons{font-size:0}#sortButtons button{width:48%;margin:1%;min-height:62px;font-size:26px;font-weight:bold;padding:12px 6px;vertical-align:top}#galleryControls #favoriteFilter{display:block;width:98%;margin:8px 1%;min-height:60px;font-size:26px;font-weight:bold}#gallery .back{font-size:26px;min-height:56px}#gallery .senderFolderButton{font-size:30px;min-height:72px}#gallery .folderCount{font-size:22px}#gallery .tile .label{font-size:19px}#moreGallery{font-size:26px;min-height:60px}@media(max-width:650px){#sortButtons button,#galleryControls #favoriteFilter{font-size:20px}#gallery .senderFolderBody .tile{width:48%}}
 </style></head><body>
 <div id="login"><h1>Les souvenirs de Mamie ❤️</h1><p>Première connexion au cadre</p><input id="email" type="email" placeholder="Adresse e-mail"><input id="password" type="password" placeholder="Mot de passe"><button id="connect">Afficher les souvenirs</button><p id="error"></p><p>La connexion sera conservée sur cet iPad.</p></div>
-<div id="stage" class="navHidden"><img id="photo" alt="Souvenir familial"><div id="todayWidget"><div id="todayTime">--:--</div><div id="todayDate"></div><div id="todayCity">Nice</div><div id="todayWeather">Chargement de la météo…</div></div><div id="empty">Chargement des souvenirs…</div><div id="info"></div><div id="reactHint">Touchez la photo pour réagir ❤️</div><div id="reactPanel"></div><div id="badge" role="dialog" aria-label="Nouveau souvenir"><div id="noticeCard"><div class="heart">❤️</div><div id="noticeText">Vous avez reçu une nouvelle photo !</div><button type="button" id="noticeSee">Voir</button><button type="button" id="noticeLater">Plus tard</button></div></div><button id="previous" type="button" aria-label="Photo précédente">‹</button><button id="next" type="button" aria-label="Photo suivante">›</button><div id="tools"><button id="openHome" type="button">⌂ Accueil</button><button id="openGallery">☷ Galerie</button><button id="sleep" type="button" aria-label="Mettre en veille" title="Mettre en veille">☾</button></div><div id="status"></div></div>
+<div id="stage" class="navHidden"><img id="photo" alt="Souvenir familial"><div id="todayWidget"><div id="todayTime">--:--</div><div id="todayDate"></div><div id="guyaneLabel">Guyane</div><div id="guyaneTime">--:--</div><div id="todayCity">Nice</div><div id="todayWeather">Chargement de la météo…</div></div><div id="empty">Chargement des souvenirs…</div><div id="info"></div><div id="reactHint">Touchez la photo pour l’agrandir ❤️</div><div id="reactPanel"></div><div id="badge" role="dialog" aria-label="Nouveau souvenir"><div id="noticeCard"><div class="heart">❤️</div><div id="noticeText">Vous avez reçu une nouvelle photo !</div><button type="button" id="noticeSee">Voir</button><button type="button" id="noticeLater">Plus tard</button></div></div><button id="previous" type="button" aria-label="Photo précédente">‹</button><button id="next" type="button" aria-label="Photo suivante">›</button><div id="tools"><button id="openHome" type="button">⌂ Accueil</button><button id="openGallery">☷ Galerie</button><button id="sleep" type="button" aria-label="Mettre en veille" title="Mettre en veille">☾</button></div><div id="status"></div></div>
 <div id="home"><div id="homeContent"><h1>Les souvenirs de Mamie ❤️</h1><div id="homeButtons"><button type="button" id="homeGallery">🖼 Galerie</button><button type="button" id="homeSlideshow">▶ Diaporama</button></div><p>Le diaporama démarre automatiquement après 3 minutes.</p><button type="button" id="testChime" style="margin-top:14px;border:0;border-radius:12px;padding:12px 18px;background:#e8d8ce;color:#5b4038;font-size:18px">🔔 Activer et tester le carillon</button><p id="chimeHint" style="font-size:14px;margin-top:10px">À activer une fois après avoir ouvert le cadre.</p></div></div>
 <div id="gallery"><button class="back" id="closeGallery">← Accueil</button><h1>Nos souvenirs ❤️</h1><div id="galleryControls"><input type="hidden" id="gallerySort" value="newest"><div id="sortButtons" role="group" aria-label="Trier les souvenirs"><button type="button" data-sort="newest">Plus récentes</button><button type="button" data-sort="oldest">Plus anciennes</button><button type="button" data-sort="sender">Prénom A–Z</button><button type="button" data-sort="folders">Par personne</button></div><button type="button" id="favoriteFilter">☆ Mes favoris</button></div><div id="grid"></div><button type="button" id="moreGallery">Voir plus de souvenirs</button></div>
 <div id="viewer"><button class="back" id="closeViewer">← Galerie</button><button type="button" id="viewerFavorite">☆ Favori</button><div id="viewerContent"></div><div id="viewerReactions"></div><div id="viewerCaption" class="caption"></div></div>
@@ -83,11 +84,13 @@ function authReady(done){if(!access){done(false);return}if(new Date().getTime()<
 function scheduleHome(){if(homeTimer)clearTimeout(homeTimer);homeTimer=setTimeout(function(){if(mode==="home")showSlideshow()},180000)}
 function showHome(){touch();if(activeVideo)activeVideo.pause();activeVideo=null;viewerItem=null;mode="home";visible("gallery",false);visible("viewer",false);visible("reactPanel",false);visible("home",true);scheduleHome()}
 function showSlideshow(){if(homeTimer){clearTimeout(homeTimer);homeTimer=null}hideSlideshowControls();mode="slideshow";visible("home",false);visible("gallery",false);visible("viewer",false);visible("reactPanel",false);if(items.length)showPhoto(current)}
-function showGallery(){touch();if(homeTimer){clearTimeout(homeTimer);homeTimer=null}mode="gallery";visible("home",false);visible("viewer",false);visible("gallery",true);galleryShown=36;renderGallery()}
+function showGallery(){el("closeViewer").textContent="← Galerie";touch();if(homeTimer){clearTimeout(homeTimer);homeTimer=null}mode="gallery";visible("home",false);visible("viewer",false);visible("gallery",true);galleryShown=36;renderGallery()}
 var weatherPosition={latitude:43.7102,longitude:7.2620,city:"Nice"},weatherLastFetch=0;
 function updateToday(){
  var now=new Date(),days=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],months=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
  text("todayTime",("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2));
+ var guyane=new Date(now.getTime()-3*3600000);
+ text("guyaneTime",("0"+guyane.getUTCHours()).slice(-2)+":"+("0"+guyane.getUTCMinutes()).slice(-2));
  text("todayDate",days[now.getDay()]+" "+now.getDate()+" "+months[now.getMonth()]);
 }
 function weatherDescription(code){
@@ -319,7 +322,7 @@ function appendMemoryTile(item,container){
  container.appendChild(tile);
  if(item.type_media==="photo"){signed(item.fichier_path,function(u){if(u)img.src=u})}else img.style.background="#8c6d67"
 }
-function openItem(item){mode="viewer";viewerItem=item;activeVideo=null;updateViewerFavorite();renderReactionButtons(item,"viewerReactions");visible("viewerReactions",true);text("viewerCaption",item.prenom+(item.message?" — "+item.message:""));var c=el("viewerContent");while(c.firstChild)c.removeChild(c.firstChild);visible("viewer",true);signed(item.fichier_path,function(u){if(!u)return;var node=document.createElement(item.type_media==="video"?"video":"img");node.src=u;if(item.type_media==="video"){node.controls=true;node.setAttribute("playsinline","");node.preload="metadata";activeVideo=node}else {node.alt="Souvenir";node.onclick=function(event){if(event&&event.stopPropagation)event.stopPropagation();toggleReactions("viewerReactions")}}c.appendChild(node)})}
+function openItem(item){mode="viewer";viewerItem=item;activeVideo=null;updateViewerFavorite();renderReactionButtons(item,"viewerReactions");visible("viewerReactions",true);text("viewerCaption",item.prenom+(item.message?" — "+item.message:""));var c=el("viewerContent");while(c.firstChild)c.removeChild(c.firstChild);visible("viewer",true);signed(item.fichier_path,function(u){if(!u||mode!=="viewer"||viewerItem!==item)return;var node=document.createElement(item.type_media==="video"?"video":"img");node.src=u;if(item.type_media==="video"){node.controls=true;node.setAttribute("playsinline","");node.preload="metadata";activeVideo=node}else {node.alt="Souvenir";node.onclick=function(event){if(event&&event.stopPropagation)event.stopPropagation();toggleReactions("viewerReactions")}}c.appendChild(node)})}
 function closeAll(){viewerItem=null;visible("viewerReactions",false);visible("reactPanel",false);if(activeVideo)activeVideo.pause();activeVideo=null;mode="slideshow";visible("gallery",false);visible("viewer",false)}
 // The old iPad requires Web Audio to be unlocked by an actual user gesture.
 // A small original two-note WAV; avoids Web Audio restrictions on Safari iOS 9.
@@ -368,7 +371,7 @@ el("noticeSee").onclick=function(){
  openItem(selected)
 };
 function toggleReactions(id){touch();if(id==="reactPanel")manualUntil=new Date().getTime()+30000;visible(id,el(id).style.display!=="block")}
-el("photo").onclick=function(event){if(event&&event.stopPropagation)event.stopPropagation();revealSlideshowControls();toggleReactions("reactPanel")};
+el("photo").onclick=function(event){if(event&&event.stopPropagation)event.stopPropagation();if(mode!=="slideshow"||!items[current]||items[current].type_media!=="photo")return;touch();visible("reactPanel",false);el("closeViewer").textContent="← Diaporama";openItem(items[current])};
 el("reactPanel").onclick=function(event){if(event&&event.target&&event.target.tagName==="BUTTON")return;toggleReactions("reactPanel")};
 el("viewerReactions").onclick=function(event){if(event&&event.target&&event.target.tagName==="BUTTON")return;toggleReactions("viewerReactions")};
 el("viewer").onclick=function(event){if(!viewerItem||viewerItem.type_media!=="photo")return;var target=event&&event.target;if(target===el("viewer")||target===el("viewerContent"))toggleReactions("viewerReactions")};
@@ -389,7 +392,7 @@ el("previous").onclick=function(){changePhoto(-1);revealSlideshowControls()};
 el("next").onclick=function(){changePhoto(1);revealSlideshowControls()};
 el("openGallery").onclick=showGallery;
 el("closeGallery").onclick=showHome;
-el("closeViewer").onclick=function(){touch();if(activeVideo)activeVideo.pause();activeVideo=null;mode="gallery";visible("viewer",false)};
+el("closeViewer").onclick=function(){touch();if(activeVideo)activeVideo.pause();activeVideo=null;viewerItem=null;if(el("closeViewer").textContent==="← Diaporama"){manualUntil=new Date().getTime()+22000;showSlideshow()}else{mode="gallery";visible("viewer",false)}};
 el("sleep").onclick=function(){touch();mode="sleep";visible("dark",true)};
 el("dark").onclick=function(){touch();mode="slideshow";visible("dark",false)};
 document.addEventListener("touchstart",function(){enableChime();touch()},false);document.addEventListener("click",function(){enableChime();touch()},false);
